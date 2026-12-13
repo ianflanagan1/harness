@@ -83,11 +83,11 @@ Grouped by who can act on the result:
 
 | Kind | Example | Acted on by | Where it runs |
 |---|---|---|---|
-| Fixes itself | formatting, `ruff --fix` | the tool | `lint-file`, on every edit |
-| Feedback | types, lint rules, COUPLED relations, missing `also` files | the generating agent, by changing code | `lint-file` and `check`, through static-checks |
+| Fixes itself | formatting, `ruff --fix` | the tool | `fix`, in the pre-commit hook |
+| Feedback | types, lint rules, COUPLED relations, missing `also` files | the generating agent, by changing code | `lint` and `analyze`, in the pre-commit hook; `check` in CI |
 | Gate | changes to the COUPLED lock | a reviewer, by judging | triggered by the diff; CI and code owners |
 
-A gate's failure must never be something only the reviewer can clear while sitting in the generating agent's `check`. Either the generating agent can act on it, as with `--update`, with its result routed to review, or it is left out of the generating agent's checks.
+A gate's failure must never be something only the reviewer can clear while sitting in the generating agent's pre-commit hook. Either the generating agent can act on it, as with `--update`, with its result routed to review, or it is left out of the generating agent's checks.
 
 ## Roles
 
