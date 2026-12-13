@@ -8,7 +8,7 @@ It's at the notes stage. Nothing here runs yet. The notes in [notes/](notes/) re
 
 The parts that already exist each serve one agent at one moment:
 
-- [static-checks](../static-checks) runs a project's checks while Claude works, and feeds failures back to it.
+- [remind-to-commit](../remind-to-commit) sends Claude back to commit what it changed, so the project's pre-commit hook checks it.
 - [coupled-tags](../coupled-tags)' gate hook shows Claude a group's sites before its first edit to one of them.
 - [code-review](../code-review) and [rule-tuning](../rule-tuning) review changes after they're made.
 

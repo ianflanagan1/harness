@@ -28,7 +28,7 @@ The lock's diff gives only the first. An honest update and a rubber stamp rewrit
 
 It depends on what triggers review:
 
-- **The trigger is "CI fails while the lock differs":** then `--update` removes the trigger, and stopping the generating agent is required. But the only ways to stop it are permission deny rules and hooks, and both leak: `python -m coupled_tags_lint --update` or a script gets past them. It also deadlocks with static-checks. The Stop hook runs `check`, the generating agent can't clear the failure, and after three blocks the turn ends with a warning to the user.
+- **The trigger is "CI fails while the lock differs":** then `--update` removes the trigger, and stopping the generating agent is required. But the only ways to stop it are permission deny rules and hooks, and both leak: `python -m coupled_tags_lint --update` or a script gets past them. It also deadlocks with the pre-commit hook if the gate runs there: every commit fails, and the generating agent can't clear the failure.
 - **The trigger is "the change's diff touches the lock":** for example a CODEOWNERS entry on `.coupled-tags.lock`, or a reviewing agent that runs whenever the lock is in the diff. Then `--update` can't remove the trigger, because running it creates one. Either the generating agent updates the lock, and the lock is in the diff, or it doesn't, and CI fails. Both paths reach a reviewer.
 
 **Decision: trigger on the diff, and let the generating agent run `--update`.** This corrects an earlier proposal to forbid it, with a check mode that only prints a notice and a strict mode for CI.
