@@ -91,8 +91,8 @@ A gate's failure must never be something only the reviewer can clear while sitti
 
 ## Roles
 
-- **Generating agent:** writes the change. It sees feedback checks and the gate hook's group listings. It may record the lock. Its goal is a change that passes every feedback check.
-- **Reviewing agent:** a fresh context with its own instructions. It doesn't share the generating agent's reasoning, so it doesn't inherit its justifications. It receives the review packet, judges each group, and approves or sends the change back with reasons. It needs read access to the code and write access only to its verdict.
+- **Generating pool:** writes the change. It sees feedback checks and the gate hook's group listings. It may record the lock. Its goal is a change that passes every feedback check.
+- **Reviewing pool:** a fresh context with its own instructions. It doesn't share the generating agent's reasoning, so it doesn't inherit its justifications. It receives the review packet, judges each group, and approves or sends the change back with reasons. It needs read access to the code and write access only to its verdict.
 - **Human:** owns the gate's policy, and judges what the reviewing agent escalates.
 
 ## Open questions
